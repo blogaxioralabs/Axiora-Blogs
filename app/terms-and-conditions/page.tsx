@@ -24,21 +24,37 @@ import {
   Building,
   ArrowRight,
   ChevronRight,
-  Globe
+  Globe,
+  Settings,
+  Shield,
+  FileWarning
 } from 'lucide-react';
 
 export default function TermsAndConditions() {
-  const lastUpdated = "July 8, 2026";
+  const lastUpdated = "16 November 2026";
 
-  // Navigation sections updated for Terms & Conditions
   const sections = [
-    { id: "intro", title: "Acceptance & About", icon: FileText },
-    { id: "use", title: "Use of Site", icon: MousePointer2 },
-    { id: "ip", title: "Intellectual Property", icon: Copyright },
-    { id: "comments", title: "Comments", icon: MessageSquare },
-    { id: "accuracy", title: "Accuracy", icon: CheckSquare },
-    { id: "legal", title: "Legal & Liability", icon: Scale },
-    { id: "contact", title: "Contact Us", icon: Mail },
+    { id: "acceptance", title: "1. Acceptance", icon: ShieldCheck },
+    { id: "definitions", title: "2. Definitions", icon: FileText },
+    { id: "about", title: "3. About Us", icon: Info },
+    { id: "licence", title: "4. Licence", icon: MousePointer2 },
+    { id: "prohibited", title: "5. Prohibited Conduct", icon: XOctagon },
+    { id: "ip", title: "6. Intellectual Property", icon: Copyright },
+    { id: "user-content", title: "7. User Content", icon: MessageSquare },
+    { id: "newsletter", title: "8. Newsletter", icon: MailOpen },
+    { id: "advertising", title: "9. Advertising", icon: Megaphone },
+    { id: "third-party", title: "10. Third-Party Links", icon: LinkIcon },
+    { id: "accuracy", title: "11. Content Accuracy", icon: CheckSquare },
+    { id: "disclaimer", title: "12. Disclaimers", icon: FileWarning },
+    { id: "liability", title: "13. Liability", icon: AlertTriangle },
+    { id: "indemnification", title: "14. Indemnification", icon: Shield },
+    { id: "termination", title: "15. Termination", icon: Scissors },
+    { id: "copyright-complaints", title: "16. Copyright Complaints", icon: Edit3 },
+    { id: "governing-law", title: "17. Governing Law", icon: Scale },
+    { id: "changes", title: "18. Changes", icon: Settings },
+    { id: "privacy", title: "19. Privacy", icon: ShieldCheck },
+    { id: "general", title: "20. General", icon: Briefcase },
+    { id: "contact", title: "21. Contact Us", icon: Mail },
   ];
 
   return (
@@ -83,7 +99,7 @@ export default function TermsAndConditions() {
           </div>
         </motion.div>
 
-        {/* Quick Jump Navigation (Pill style - Black Stroke & Text) */}
+        {/* Quick Jump Navigation */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -105,188 +121,364 @@ export default function TermsAndConditions() {
         {/* Main Content Sections */}
         <div className="space-y-8 md:space-y-12 lg:space-y-16">
 
-          {/* 1.0 & 2.0 Introduction & About */}
-          <SectionCard id="intro" title="1.0 & 2.0 Acceptance and About" icon={FileText}>
+          {/* 1.0 Acceptance */}
+          <SectionCard id="acceptance" title="1. Acceptance of these Terms" icon={ShieldCheck}>
             <p className="text-base md:text-lg text-muted-foreground dark:text-slate-300 leading-relaxed mb-6">
-              Welcome to Axiora Blogs (axiorablogs.com), published by Axiora Labs ("Axiora Labs," "we," "us," "our"). By accessing or using the Site, you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree, please do not use the Site.
+              These Terms & Conditions ("Terms") are a legally binding agreement between you and Axiora Labs ("Axiora Labs", "we", "us" or "our") and govern your access to and use of the Site, including our articles, news pages, newsletter, comments, search, interactive tools and any other features we make available.
             </p>
-            <div className="p-5 md:p-6 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10 backdrop-blur-md flex gap-4 items-start">
-              <Info className="w-6 h-6 text-primary shrink-0 mt-1" />
+            <div className="p-5 md:p-6 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10 backdrop-blur-md space-y-4">
               <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed">
-                Axiora Blogs is a digital publication covering Science, Technology, Engineering, and Mathematics (STEM), including topics such as artificial intelligence, aviation, motorsport, and coding..etc. It is operated as a project of Axiora Labs.
+                By accessing, browsing or otherwise using the Site, you confirm that you have read, understood and agree to these Terms and to our <a href="https://www.axiorablogs.com/privacy-policy" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a>. If you do not agree, you must not use the Site.
+              </p>
+              <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed border-t border-border/50 dark:border-white/10 pt-4">
+                If you use the Site on behalf of an organisation, you represent that you have authority to bind that organisation to these Terms, and "you" includes that organisation.
               </p>
             </div>
           </SectionCard>
 
-          {/* 3.0 Use of the Site */}
-          <SectionCard id="use" title="3.0 Use of the Site" icon={MousePointer2}>
-            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-6 px-2">
-              You may access and read Axiora Blogs for personal, non-commercial use. You agree not to:
-            </p>
-            <ul className="grid sm:grid-cols-2 gap-4 md:gap-6 pl-2 md:pl-6">
-              <ListItem>Copy, republish, or redistribute our articles or images beyond fair-use quoting with attribution, without our permission.</ListItem>
-              <ListItem>Scrape, data-mine, or use automated tools to extract Site content in bulk.</ListItem>
-              <ListItem>Reverse-engineer, interfere with, or attempt unauthorized access to the Site or its underlying systems.</ListItem>
-              <ListItem>Use the Site for any unlawful purpose.</ListItem>
+          {/* 2.0 Definitions */}
+          <SectionCard id="definitions" title="2. Definitions" icon={FileText}>
+            <ul className="grid gap-3 pl-2 md:pl-6">
+              <ListItem><strong>"Content"</strong> means all text, articles, images, graphics, video, audio, data, code, quizzes and other material made available on or through the Site.</ListItem>
+              <ListItem><strong>"Our Content"</strong> means Content that we or our contributors create, license or publish.</ListItem>
+              <ListItem><strong>"User Content"</strong> means Content that you or another user submit, post or transmit through the Site, including comments.</ListItem>
+              <ListItem><strong>"Services"</strong> means the Site and the features, tools and content we provide through it.</ListItem>
             </ul>
           </SectionCard>
 
-          {/* 4.0 Intellectual Property */}
-          <SectionCard id="ip" title="4.0 Intellectual Property" icon={Copyright}>
+          {/* 3.0 About Us and Eligibility */}
+          <SectionCard id="about" title="3. About us and eligibility" icon={Info}>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-6 px-2">
+              The Site is a digital STEM publication covering science, technology, engineering and mathematics, including topics such as artificial intelligence, aviation, motorsport, space, coding and emerging research. It is operated as a project of Axiora Labs from Sri Lanka.
+            </p>
+            <div className="p-5 md:p-6 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10 backdrop-blur-md">
+              <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed">
+                The Site is intended for a general audience and is not directed to children. You must be at least 13 years old to use the Site, and at least 16 years old where a higher minimum age applies in your country (including parts of the EEA). If you are under 18, you may use the Site only with the involvement of a parent or guardian. By using the Site, you represent that you meet these requirements.
+              </p>
+            </div>
+          </SectionCard>
+
+          {/* 4.0 Licence to Use */}
+          <SectionCard id="licence" title="4. Licence to use the Site" icon={MousePointer2}>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-6 px-2">
+              Subject to these Terms, we grant you a limited, revocable, non-exclusive, non-transferable, royalty-free licence to access and use the Site for your personal, non-commercial reading and research. You may:
+            </p>
+            <ul className="grid sm:grid-cols-2 gap-4 md:gap-6 pl-2 md:pl-6 mb-6">
+              <ListItem>read, view and share links to our articles;</ListItem>
+              <ListItem>quote short excerpts with clear attribution and a link to the original article, where permitted by applicable fair use or fair dealing rules;</ListItem>
+              <ListItem>print or download a single copy of an article for your own personal use; and</ListItem>
+              <ListItem>use our interactive tools for their intended purpose.</ListItem>
+            </ul>
+            <p className="font-semibold text-foreground px-2">All other rights are reserved.</p>
+          </SectionCard>
+
+          {/* 5.0 Prohibited Conduct */}
+          <SectionCard id="prohibited" title="5. Prohibited conduct" icon={XOctagon}>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-6 px-2">
+              You must not, and must not permit or assist anyone else to:
+            </p>
+            <ul className="grid gap-3 pl-2 md:pl-6 mb-6">
+              <ListItem>copy, republish, redistribute, syndicate, sell, license or commercially exploit Our Content without our prior written permission;</ListItem>
+              <ListItem>scrape, crawl, data-mine or harvest Content in bulk, or use automated tools to access the Site in a way that imposes an unreasonable load on our infrastructure, except under a separate written agreement or as permitted by our robots.txt;</ListItem>
+              <ListItem>use Our Content to train, fine-tune or develop machine learning or generative AI models without our prior written permission, or remove or obscure authorship, copyright or other proprietary notices;</ListItem>
+              <ListItem>use the Site for any unlawful, fraudulent, deceptive or harmful purpose;</ListItem>
+              <ListItem>interfere with, disrupt, overload or attempt to gain unauthorised access to the Site, its servers, networks, accounts or security features;</ListItem>
+              <ListItem>introduce malware, viruses, spyware or any other harmful code;</ListItem>
+              <ListItem>collect personal information about other users, or use the Site to harass, stalk, threaten or defame anyone;</ListItem>
+              <ListItem>impersonate another person or organisation, or misrepresent your affiliation;</ListItem>
+              <ListItem>manipulate advertising, including by clicking on ads, generating impressions or using bots, automated scripts or paid services to inflate ad impressions, clicks or conversions, or by encouraging others to do so;</ListItem>
+              <ListItem>bypass, disable or circumvent any consent mechanism, paywall, access control, rate limit or security measure; or</ListItem>
+              <ListItem>use the Site in a way that infringes the rights of any person or violates applicable law.</ListItem>
+            </ul>
+            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20">
+              <p className="text-sm text-foreground font-medium">We may investigate suspected violations and may suspend or terminate access, remove content, report conduct to authorities, or take other action we consider appropriate.</p>
+            </div>
+          </SectionCard>
+
+          {/* 6.0 Intellectual Property */}
+          <SectionCard id="ip" title="6. Intellectual property" icon={Copyright}>
             <div className="space-y-6 md:space-y-8">
               
-              <div className="grid sm:grid-cols-2 gap-4 md:gap-6">
-                <div className="p-5 md:p-6 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10">
-                  <h4 className="font-bold text-foreground mb-3 flex items-center gap-2"><ChevronRight className="w-4 h-4 text-primary" /> 4.1 Our Content</h4>
-                  <p className="text-sm text-muted-foreground dark:text-slate-400 leading-relaxed">
-                    All original articles, graphics, logos, and design elements on Axiora Blogs are the property of Axiora Labs or its contributing writers, and are protected by applicable copyright and intellectual property laws. You may share links to our articles and quote brief excerpts with proper attribution, but full reproduction requires our written permission.
-                  </p>
-                </div>
-                
-                <div className="p-5 md:p-6 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10">
-                  <h4 className="font-bold text-foreground mb-3 flex items-center gap-2"><ChevronRight className="w-4 h-4 text-primary" /> 4.2 Third-Party Trademarks</h4>
-                  <p className="text-sm text-muted-foreground dark:text-slate-400 leading-relaxed">
-                    Our articles frequently discuss third-party companies, products, and trademarks (e.g., aircraft manufacturers, F1 teams) for informational purposes. All such trademarks belong to their respective owners. Their mention does not imply affiliation, sponsorship, or endorsement unless explicitly stated.
-                  </p>
-                </div>
+              <div>
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <ChevronRight className="w-5 h-5 text-primary" /> 6.1 Our Content
+                </h3>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed">
+                  The Site and Our Content, including articles, graphics, illustrations, logos, page layouts, design elements, quizzes and software, are owned by Axiora Labs or its licensors or contributors and are protected by copyright, trademark and other intellectual property laws.
+                </p>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed mt-2">
+                  "Axiora", "Axiora Blogs" and "Axiora Labs", together with our logos and branding, are our trademarks or those of our affiliates. You may not use them without our prior written permission, except to link to the Site or to refer to us accurately and fairly.
+                </p>
               </div>
 
               <div className="h-px w-full bg-border/50 dark:bg-gradient-to-r dark:from-transparent dark:via-white/10 dark:to-transparent" />
 
               <div>
-                <h4 className="text-lg md:text-xl font-bold text-foreground mb-4">4.3 Copyright Infringement & Takedown</h4>
-                <p className="text-sm md:text-base text-muted-foreground mb-4">
-                  We respect the intellectual property rights of others. If you believe content hosted on Axiora Blogs infringes your copyright, please notify us immediately by emailing <strong>contact@axioralabs.com</strong> with the following:
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <ChevronRight className="w-5 h-5 text-primary" /> 6.2 Third-party trademarks and content
+                </h3>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed">
+                  Our articles discuss third-party companies, products, services and trademarks, including aircraft manufacturers, motorsport teams, technology companies and research organisations. All such trademarks belong to their respective owners. Mentioning a third party does not imply affiliation, sponsorship, endorsement or partnership unless we say so explicitly.
                 </p>
-                <div className="p-5 rounded-2xl bg-primary/5 dark:bg-primary/10 border border-primary/20">
-                  <ul className="grid sm:grid-cols-2 gap-3">
-                    <ListItem>A description of the copyrighted work.</ListItem>
-                    <ListItem>The exact URL or location of the material.</ListItem>
-                    <ListItem>Your contact info (name, address, email, phone).</ListItem>
-                    <ListItem>A good faith belief statement regarding unauthorized use.</ListItem>
-                    <ListItem>A penalty of perjury statement confirming accuracy.</ListItem>
-                  </ul>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed mt-2">
+                  Some images or media may be supplied by third parties or used under licence or exceptions. Where required, credit is given in the article or caption.
+                </p>
+              </div>
+
+              <div className="h-px w-full bg-border/50 dark:bg-gradient-to-r dark:from-transparent dark:via-white/10 dark:to-transparent" />
+
+              <div>
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4 flex items-center gap-2">
+                  <ChevronRight className="w-5 h-5 text-primary" /> 6.3 Feedback
+                </h3>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed">
+                  If you send us feedback, suggestions or ideas, you grant us a non-exclusive, perpetual, royalty-free, irrevocable licence to use them without obligation to compensate you or keep them confidential. Please do not send us information you consider confidential or proprietary.
+                </p>
+              </div>
+
+            </div>
+          </SectionCard>
+
+          {/* 7.0 User Content and comments */}
+          <SectionCard id="user-content" title="7. User Content and comments" icon={MessageSquare}>
+             
+             <div className="grid sm:grid-cols-2 gap-4 md:gap-6 mb-8">
+                <div className="p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10">
+                  <h4 className="font-bold text-foreground mb-3">7.1 Your responsibility</h4>
+                  <p className="text-sm text-muted-foreground dark:text-slate-400">You are solely responsible for User Content you submit, and you represent that you own it or have all rights and permissions needed to post it.</p>
                 </div>
-                <p className="text-sm text-muted-foreground mt-4 font-medium px-2">
-                  We will promptly investigate and remove valid claims. We reserve the right to terminate accounts of repeat infringers.
-                </p>
-              </div>
-            </div>
+                <div className="p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10">
+                  <h4 className="font-bold text-foreground mb-3">7.2 Licence to us</h4>
+                  <p className="text-sm text-muted-foreground dark:text-slate-400">By submitting User Content, you grant Axiora Labs a worldwide, non-exclusive, royalty-free, transferable, sub-licensable licence to host, store, reproduce, display, adapt for formatting, distribute and promote your User Content. This licence ends when deleted, except for copies retained as required by law.</p>
+                </div>
+             </div>
+
+             <h3 className="text-lg md:text-xl font-bold text-foreground mb-4">7.3 Prohibited User Content</h3>
+             <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-4 px-2">You must not post User Content that:</p>
+             <ul className="grid sm:grid-cols-2 gap-3 md:gap-4 pl-2 md:pl-6 mb-8">
+               <ListItem>is defamatory, obscene, pornographic, hateful, harassing, threatening, discriminatory or violent;</ListItem>
+               <ListItem>infringes copyright, trademark, privacy, publicity or other rights;</ListItem>
+               <ListItem>contains spam, chain letters, malware or promotional links;</ListItem>
+               <ListItem>contains personal information about another person without their consent;</ListItem>
+               <ListItem>is false or misleading, or impersonates another person;</ListItem>
+               <ListItem>promotes illegal products, services or activities; or</ListItem>
+               <ListItem>is otherwise unlawful or inconsistent with these Terms.</ListItem>
+             </ul>
+
+             <div className="space-y-6">
+                <div>
+                  <h3 className="text-lg md:text-xl font-bold text-foreground mb-2">7.4 Moderation</h3>
+                  <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400">We moderate comments and User Content at our discretion. We may remove, edit for formatting, or refuse to publish any User Content at any time and for any reason, without notice. We are not obliged to monitor User Content, and we do not endorse it. You acknowledge that comments represent the views of their authors, not Axiora Labs.</p>
+                </div>
+                <div>
+                  <h3 className="text-lg md:text-xl font-bold text-foreground mb-2">7.5 No expectation of privacy</h3>
+                  <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400">Comments are public. Do not post personal information that you do not want to be publicly visible. Our Privacy Policy explains how we handle personal information.</p>
+                </div>
+                <div>
+                  <h3 className="text-lg md:text-xl font-bold text-foreground mb-2">7.6 Reporting</h3>
+                  <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400">If you see User Content that violates these Terms, please report it to contact@axiorablogs.com with the article URL and details.</p>
+                </div>
+             </div>
           </SectionCard>
 
-          {/* 5.0 Comments */}
-          <SectionCard id="comments" title="5.0 Comments and User Content" icon={MessageSquare}>
-             <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-6 px-2">
-               When you post a comment, you grant Axiora Blogs a non-exclusive, royalty-free license to display, reproduce, and moderate that content. You agree not to post content that:
-             </p>
-             <div className="grid sm:grid-cols-2 gap-3 md:gap-4 mb-6 md:mb-8">
-              <div className="flex items-center gap-3 p-3 md:p-4 rounded-xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5">
-                <XOctagon className="w-4 h-4 md:w-5 md:h-5 text-red-500 shrink-0" />
-                <span className="text-xs md:text-sm font-medium text-foreground dark:text-slate-300">Is defamatory, obscene, hateful, or harassing.</span>
-              </div>
-              <div className="flex items-center gap-3 p-3 md:p-4 rounded-xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5">
-                <XOctagon className="w-4 h-4 md:w-5 md:h-5 text-red-500 shrink-0" />
-                <span className="text-xs md:text-sm font-medium text-foreground dark:text-slate-300">Infringes intellectual property or privacy.</span>
-              </div>
-              <div className="flex items-center gap-3 p-3 md:p-4 rounded-xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5">
-                <XOctagon className="w-4 h-4 md:w-5 md:h-5 text-red-500 shrink-0" />
-                <span className="text-xs md:text-sm font-medium text-foreground dark:text-slate-300">Contains spam, malware, or promotional links.</span>
-              </div>
-              <div className="flex items-center gap-3 p-3 md:p-4 rounded-xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5">
-                <XOctagon className="w-4 h-4 md:w-5 md:h-5 text-red-500 shrink-0" />
-                <span className="text-xs md:text-sm font-medium text-foreground dark:text-slate-300">Is illegal under applicable law.</span>
-              </div>
-            </div>
-            <div className="p-5 rounded-2xl bg-secondary/30 dark:bg-black/40 border border-border/50 dark:border-white/5">
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                We reserve the right to remove any comment, and to restrict users without prior notice. You are solely responsible for your content. Axiora Labs acts merely as a passive host and is not liable for user statements. You agree not to hold Axiora Labs liable for any claims arising from comments.
-              </p>
-            </div>
-          </SectionCard>
-
-          {/* 6.0 Content Accuracy */}
-          <SectionCard id="accuracy" title="6.0 Content Accuracy & Advice" icon={CheckSquare}>
-            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-6 px-2">
-              We research and fact-check our articles carefully. Even so:
+          {/* 8.0 Newsletter */}
+          <SectionCard id="newsletter" title="8. Newsletter and communications" icon={MailOpen}>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed mb-4 px-2">
+              If you subscribe to our newsletter, you consent to receive periodic emails about new articles, features and updates. We will send you a confirmation or welcome email, and every marketing email includes an unsubscribe link. You may unsubscribe at any time; we may still send you service messages about your account or legal changes where necessary.
             </p>
-            <div className="space-y-4">
-              <div className="p-4 md:p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5 hover:border-primary/30 transition-colors">
-                <h4 className="font-bold text-sm md:text-base text-foreground mb-2">Informational Purposes Only</h4>
-                <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-400">Content on Axiora Blogs is provided for general informational and educational purposes only. It is not a substitute for professional engineering, medical, veterinary, financial, legal, or safety-critical advice. Always consult a qualified professional.</p>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed px-2">
+              We may also respond to messages you send through our contact form or email. All communications are governed by our Privacy Policy and applicable anti-spam law.
+            </p>
+          </SectionCard>
+
+          {/* 9.0 Advertising */}
+          <SectionCard id="advertising" title="9. Advertising, sponsorships and affiliate content" icon={Megaphone}>
+            
+            <div className="space-y-6 md:space-y-8">
+              <div>
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4">9.1 Advertising</h3>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 mb-4 pl-2 md:pl-6">
+                  The Site may display advertising served by third-party networks, including Google AdSense and Google Ad Manager. Advertising helps support free access to our content.
+                </p>
+                <ul className="grid gap-3 pl-2 md:pl-6">
+                  <ListItem>Ads are selected and delivered by third-party systems, and their appearance does not constitute an endorsement by Axiora Blogs of the advertiser, its products or its claims.</ListItem>
+                  <ListItem>We are not responsible for the content, accuracy, legality or practices of third-party advertisers or their landing pages.</ListItem>
+                  <ListItem>Advertising may be targeted based on information described in our Privacy Policy. You can manage personalised advertising through the controls described there.</ListItem>
+                </ul>
               </div>
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="p-4 md:p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5 hover:border-primary/30 transition-colors">
-                  <h4 className="font-bold text-sm md:text-base text-foreground mb-2">No Guarantees</h4>
-                  <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-400">We do not guarantee that all content is complete, current, or error-free, and we may update or correct articles as needed.</p>
-                </div>
-                <div className="p-4 md:p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5 hover:border-primary/30 transition-colors">
-                  <h4 className="font-bold text-sm md:text-base text-foreground mb-2">AI-Generated Features</h4>
-                  <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-400">AI features (e.g., quizzes, citation generators) are conveniences and may contain inaccuracies; they should not be relied upon as authoritative.</p>
-                </div>
+
+              <div className="h-px w-full bg-border/50 dark:bg-gradient-to-r dark:from-transparent dark:via-white/10 dark:to-transparent" />
+
+              <div>
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4">9.2 Sponsored and affiliate content</h3>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed">
+                  Some articles or sections may be sponsored or paid for by a third party, or may include affiliate links. Where this is the case, we will label the content (for example, "Sponsored", "Paid partnership" or "Affiliate links"). Sponsored content reflects our editorial standards, but the advertiser is responsible for its own claims and products.
+                </p>
+              </div>
+
+              <div className="h-px w-full bg-border/50 dark:bg-gradient-to-r dark:from-transparent dark:via-white/10 dark:to-transparent" />
+
+              <div>
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4">9.3 Ad fraud and interference</h3>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed">
+                  You must not click on ads on the Site for the purpose of generating revenue, use automated means to generate impressions or clicks, or interfere with ad delivery or measurement. This conduct may constitute fraud and may result in suspension of access and a claim for damages.
+                </p>
+              </div>
+              
+              <div className="h-px w-full bg-border/50 dark:bg-gradient-to-r dark:from-transparent dark:via-white/10 dark:to-transparent" />
+
+              <div>
+                <h3 className="text-lg md:text-xl font-bold text-foreground mb-4">9.4 Reporting advertising</h3>
+                <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 pl-2 md:pl-6 leading-relaxed">
+                  If you believe an ad on the Site is misleading, illegal or inappropriate, contact contact@axiorablogs.com. We will review it and, where appropriate, block the advertiser or report it to the ad network.
+                </p>
+              </div>
+
+            </div>
+          </SectionCard>
+
+          {/* 10.0 Third-party links */}
+          <SectionCard id="third-party" title="10. Third-party links, tools and embedded content" icon={LinkIcon}>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed mb-4 px-2">
+              The Site may link to or embed content from third-party websites, platforms and tools, including social networks, video hosts, reference sources, AI assistants such as ChatGPT or Gemini, and software documentation. These services are not under our control, and we are not responsible for their content, accuracy, availability or privacy or other practices.
+            </p>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed px-2">
+              When you follow a third-party link or use an embedded feature, the third party's terms and privacy policy apply. Some embedded features may set cookies or collect information about you; see our Privacy Policy for details.
+            </p>
+          </SectionCard>
+
+          {/* 11.0 Content Accuracy */}
+          <SectionCard id="accuracy" title="11. Content accuracy and no professional advice" icon={CheckSquare}>
+            <div className="space-y-6">
+              <div className="p-4 md:p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5 hover:border-primary/30 transition-colors">
+                <h4 className="font-bold text-sm md:text-base text-foreground mb-2">11.1 Informational purposes only</h4>
+                <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-400">Our Content is provided for general informational and educational purposes only. It is not professional advice and must not be relied on as engineering, medical, veterinary, legal, financial, aviation, safety-critical or other professional advice. Always consult a qualified professional before acting on information you read on the Site.</p>
+              </div>
+              
+              <div className="p-4 md:p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5 hover:border-primary/30 transition-colors">
+                <h4 className="font-bold text-sm md:text-base text-foreground mb-2">11.2 No guarantee of accuracy</h4>
+                <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-400">We research and fact-check our articles, but science and technology change quickly. We do not guarantee that Content is complete, accurate, current or error-free. We may update, correct or remove Content at any time without notice. Third-party data, quotes, images and research may contain errors.</p>
+              </div>
+
+              <div className="p-4 md:p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5 hover:border-primary/30 transition-colors">
+                <h4 className="font-bold text-sm md:text-base text-foreground mb-2">11.3 Forward-looking and opinion content</h4>
+                <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-400">Some articles include analysis, opinion, predictions or forward-looking statements. These are our views or those of the author at the time of publication and are not guarantees of future outcomes.</p>
+              </div>
+
+              <div className="p-4 md:p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/5 hover:border-primary/30 transition-colors">
+                <h4 className="font-bold text-sm md:text-base text-foreground mb-2">11.4 AI-assisted content and tools</h4>
+                <p className="text-xs md:text-sm text-muted-foreground dark:text-slate-400">Some Content and interactive features may be produced or supported with AI tools, and quizzes or similar features may generate responses automatically. AI outputs can be inaccurate, incomplete or out of date. Do not rely on them as authoritative, and do not use them for safety-critical decisions.</p>
               </div>
             </div>
           </SectionCard>
 
-          {/* 7.0 to 15.0 Additional Legal Terms Stacked Vertically as Rows */}
-          <div className="flex flex-col gap-6" id="legal">
+          {/* 12, 13, 14, 15 Combined Legal Blocks */}
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+            <SectionCard id="disclaimer" title="12. Disclaimer of warranties" icon={FileWarning} className="h-full">
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed mb-4">
+                To the fullest extent permitted by law, the Site and all Content and Services are provided on an "as is" and "as available" basis, without warranties of any kind, whether express, implied or statutory, including implied warranties of merchantability, fitness for a particular purpose, title, accuracy and non-infringement.
+              </p>
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed">
+                We do not warrant that the Site will be uninterrupted, secure, error-free or free of viruses or other harmful components, or that defects will be corrected. Some jurisdictions do not allow the exclusion of certain warranties, so parts of this section may not apply to you.
+              </p>
+            </SectionCard>
             
-            <SectionCard id="advertising" title="7.0 Advertising" icon={Megaphone}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                Where the Site displays advertising, such ads are provided by third-party networks and do not represent an endorsement by Axiora Blogs of the advertised products or services. We are not responsible for the content of third-party ads or the practices of advertisers.
+            <SectionCard id="liability" title="13. Limitation of liability" icon={AlertTriangle} className="h-full">
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed mb-4">
+                To the fullest extent permitted by law, Axiora Labs, its affiliates, directors, officers, employees, contributors and licensors will not be liable for any indirect, incidental, special, consequential, exemplary or punitive damages, or for loss of profits, revenue, data, goodwill or business opportunities, arising out of or in connection with your use of, or inability to use, the Site or Content, even if we have been advised of the possibility of such damages.
+              </p>
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed mb-4">
+                To the fullest extent permitted by law, our total aggregate liability for all claims arising out of or relating to the Site or these Terms will not exceed one hundred United States dollars (USD 100) or the equivalent in your local currency.
+              </p>
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed">
+                Nothing in these Terms limits or excludes liability that cannot be limited or excluded by law, including liability for death or personal injury caused by negligence, fraud or fraudulent misrepresentation, or any liability that mandatory consumer protection law requires us to accept. If you are a consumer in the EEA or the UK, you have statutory rights that these Terms do not affect.
               </p>
             </SectionCard>
 
-            <SectionCard id="links" title="8.0 Third-Party Links and Tools" icon={LinkIcon}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                Our articles may link to external websites, or offer tools like "continue this conversation with ChatGPT/Gemini." These are provided for convenience; we do not control, and are not responsible for, the content, accuracy, or privacy practices of these third-party sites and tools.
+            <SectionCard id="indemnification" title="14. Indemnification" icon={Shield} className="h-full">
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed mb-4">
+                You agree to indemnify, defend and hold harmless Axiora Labs, its affiliates, directors, officers, employees, contributors and licensors from any claims, damages, losses, liabilities, costs and expenses (including reasonable legal fees) arising out of or relating to:
+              </p>
+              <ul className="space-y-2 text-sm text-muted-foreground dark:text-slate-400 mb-4 pl-4 list-disc marker:text-primary">
+                <li>your use of the Site or Content in breach of these Terms;</li>
+                <li>User Content you submit;</li>
+                <li>your violation of any law or the rights of any person; or</li>
+                <li>your interference with the Site, its security or its advertising.</li>
+              </ul>
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed">
+                We may assume the defence of any matter subject to indemnification, and you agree to cooperate with us.
               </p>
             </SectionCard>
 
-            <SectionCard id="newsletter" title="9.0 Newsletter" icon={MailOpen}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                By subscribing to our newsletter, you consent to receive periodic emails from us. You may unsubscribe at any time using the link provided in each email.
+            <SectionCard id="termination" title="15. Termination and suspension" icon={Scissors} className="h-full">
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed mb-4">
+                We may suspend, restrict or terminate your access to the Site, or remove User Content, at any time and without notice if we believe you have breached these Terms, if required by law, or to protect the Site, our users or third parties. We may also discontinue the Site or any feature at any time.
+              </p>
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed">
+                If your access is terminated, the provisions of these Terms that by their nature should survive termination will continue to apply, including Sections 6, 7.2, 9.3, 11, 12, 13, 14, and 17 to 21.
               </p>
             </SectionCard>
-
-            <SectionCard title="10.0 Limitation of Liability" icon={AlertTriangle}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                To the fullest extent permitted by law, Axiora Labs and its contributors will not be liable for any indirect, incidental, or consequential damages arising from your use of the Site or reliance on its content, including but not limited to loss of data, profits, or business opportunities.
-              </p>
-            </SectionCard>
-
-            <SectionCard title="11.0 Indemnification" icon={Briefcase}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                You agree to indemnify and hold harmless Axiora Labs, its contributors, and affiliates from any claims, damages, or expenses arising from your misuse of the Site or violation of these Terms.
-              </p>
-            </SectionCard>
-
-            <SectionCard title="12.0 Termination" icon={XOctagon}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                We may suspend or terminate your access to the Site (including your ability to comment) at any time, for any reason, including violation of these Terms.
-              </p>
-            </SectionCard>
-
-            <SectionCard title="13.0 Governing Law" icon={Scale}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                These Terms are governed by the laws of Sri Lanka, without regard to conflict-of-law principles. Any disputes will be subject to the exclusive jurisdiction of the courts of Colombo, Sri Lanka.
-              </p>
-            </SectionCard>
-
-            <SectionCard title="14.0 Changes to These Terms" icon={Edit3}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                We may revise these Terms from time to time. Continued use of the Site after changes take effect constitutes acceptance of the revised Terms. We will update the "Last Updated" date above when we do.
-              </p>
-            </SectionCard>
-
-            <SectionCard title="15.0 Severability" icon={Scissors}>
-              <p className="text-muted-foreground dark:text-slate-400 text-sm md:text-base leading-relaxed">
-                If any provision of these Terms is found unenforceable, the remaining provisions will continue in full force and effect.
-              </p>
-            </SectionCard>
-
           </div>
 
-          {/* 16.0 Contact Us - Epic Footer Card */}
+          {/* 16.0 Copyright Complaints */}
+          <SectionCard id="copyright-complaints" title="16. Copyright and IP complaints" icon={Edit3}>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed mb-4 px-2">
+              We respect the intellectual property rights of others and respond to valid notices of infringement. If you believe that Content on the Site infringes your copyright, send a written notice to <strong>contact@axioralabs.com</strong> with the subject line "Copyright Notice", including:
+            </p>
+            <div className="p-5 rounded-2xl bg-secondary/30 dark:bg-white/5 border border-border/50 dark:border-white/10 mb-4">
+              <ul className="grid sm:grid-cols-2 gap-3">
+                <ListItem>a description of the copyrighted work you believe has been infringed;</ListItem>
+                <ListItem>the exact URL or location of the allegedly infringing material;</ListItem>
+                <ListItem>your name, address, telephone number and email address;</ListItem>
+                <ListItem>a statement that you have a good-faith belief that the use is not authorised by the copyright owner, its agent or the law;</ListItem>
+                <ListItem>a statement, made under penalty of perjury, that the information in your notice is accurate and that you are the copyright owner or authorised to act on the owner's behalf; and</ListItem>
+                <ListItem>your physical or electronic signature.</ListItem>
+              </ul>
+            </div>
+            <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 leading-relaxed px-2">
+              We may remove or disable access to the material, notify the uploader, and maintain a record of notices. We may terminate access for users who repeatedly infringe. If you believe material was removed by mistake or misidentification, you may send us a counter-notice with equivalent detail, and we will handle it in accordance with applicable law.
+            </p>
+          </SectionCard>
+
+          {/* 17, 18, 19, 20 Combined */}
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+            <SectionCard id="governing-law" title="17. Governing law and disputes" icon={Scale} className="h-full">
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed mb-4">
+                These Terms and any dispute or claim arising out of or relating to them or the Site are governed by the laws of Sri Lanka, without regard to its conflict-of-law rules. Subject to the paragraph below, you and Axiora Labs agree to the exclusive jurisdiction of the courts of Colombo, Sri Lanka.
+              </p>
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed">
+                Nothing in this section prevents you from bringing a claim in a court that has mandatory jurisdiction over you as a consumer under the laws of your country of residence, or from contacting a consumer protection or data protection authority. Before starting formal proceedings, we encourage you to contact us at contact@axioralabs.com so that we can try to resolve the matter informally.
+              </p>
+            </SectionCard>
+            
+            <SectionCard id="changes" title="18. Changes to these Terms" icon={Settings} className="h-full">
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed mb-4">
+                We may revise these Terms from time to time, for example to reflect changes in the Site, the law or our practices. When we do, we will update the "Last updated" date at the top of this page, and we will provide additional notice of material changes where required by law.
+              </p>
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed">
+                Changes take effect when posted. Your continued use of the Site after changes take effect means you accept the revised Terms. If you do not agree, you must stop using the Site.
+              </p>
+            </SectionCard>
+
+            <SectionCard id="privacy" title="19. Privacy" icon={ShieldCheck} className="h-full">
+              <p className="text-muted-foreground dark:text-slate-400 text-sm leading-relaxed">
+                Our <a href="https://www.axiorablogs.com/privacy-policy" className="text-primary hover:underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a> explains how we collect, use, share and protect personal information, and describes the cookies and third-party advertising technologies used on the Site. It forms part of these Terms.
+              </p>
+            </SectionCard>
+
+            <SectionCard id="general" title="20. General provisions" icon={Briefcase} className="h-full">
+              <ul className="space-y-3 text-sm text-muted-foreground dark:text-slate-400">
+                <li><strong className="text-foreground">Severability:</strong> If any provision is found invalid, it will be limited/removed, and the rest will continue in force.</li>
+                <li><strong className="text-foreground">No waiver:</strong> Our failure to enforce a provision is not a waiver.</li>
+                <li><strong className="text-foreground">Entire agreement:</strong> These Terms and Privacy Policy supersede any prior agreements.</li>
+                <li><strong className="text-foreground">Assignment:</strong> You may not assign rights without our consent. We may assign ours to an affiliate or successor.</li>
+                <li><strong className="text-foreground">Force majeure:</strong> We are not liable for delays caused by events beyond our reasonable control (e.g., natural disasters, cyberattacks).</li>
+                <li><strong className="text-foreground">Language:</strong> Written in English. English version prevails if there is a conflict.</li>
+              </ul>
+            </SectionCard>
+          </div>
+
+          {/* 21.0 Contact Us - Footer Card */}
           <motion.section 
             id="contact"
             initial={{ opacity: 0, scale: 0.95 }}
@@ -299,9 +491,9 @@ export default function TermsAndConditions() {
               <div className="w-14 h-14 md:w-16 md:h-16 bg-primary/10 dark:bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-4 md:mb-6 backdrop-blur-xl border border-primary/20 dark:border-primary/30">
                 <Mail className="w-7 h-7 md:w-8 md:h-8 text-primary" />
               </div>
-              <h2 className="text-2xl md:text-4xl font-extrabold text-foreground mb-3 md:mb-4">Questions about these Terms?</h2>
-              <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 max-w-lg mx-auto mb-8 md:mb-10">
-                We are committed to clarity and transparency. Reach out to Axiora Labs directly for any inquiries regarding this agreement.
+              <h2 className="text-2xl md:text-4xl font-extrabold text-foreground mb-3 md:mb-4">21. Contact us</h2>
+              <p className="text-sm md:text-base text-muted-foreground dark:text-slate-400 max-w-2xl mx-auto mb-8 md:mb-10">
+                If you have questions about these Terms, please contact Axiora Labs.
               </p>
               
               <div className="flex flex-col sm:flex-row justify-center gap-3 md:gap-4 mb-8">
@@ -313,9 +505,16 @@ export default function TermsAndConditions() {
                 </a>
               </div>
               
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-background/50 dark:bg-black/20 border border-border/50 dark:border-white/5">
-                <MapPin className="w-4 h-4 text-muted-foreground" />
-                <span className="text-xs md:text-sm text-muted-foreground">180/A, Ragama Horape, Ragama, Sri Lanka.</span>
+              <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-6 py-4 rounded-xl bg-background/50 dark:bg-black/20 border border-border/50 dark:border-white/5 mx-auto text-left">
+                <div className="flex items-center gap-2">
+                  <Building className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-sm font-semibold text-foreground">Axiora Labs — Legal</span>
+                </div>
+                <span className="hidden sm:block text-border dark:text-white/20">|</span>
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-muted-foreground shrink-0" />
+                  <span className="text-xs md:text-sm text-muted-foreground">180/A, Ragama Horape, Ragama, Sri Lanka</span>
+                </div>
               </div>
             </div>
           </motion.section>
@@ -326,7 +525,7 @@ export default function TermsAndConditions() {
   );
 }
 
-// --- Sub-components (Reused exactly from Privacy Policy) ---
+// --- Sub-components (Reused for consistency) ---
 
 function SectionCard({ id, title, icon: Icon, children, className = "" }: any) {
   return (

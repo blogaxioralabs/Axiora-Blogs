@@ -62,6 +62,11 @@ export const metadata: Metadata = {
     },
   },
 
+  // --- Google AdSense Account Meta Tag ---
+  other: {
+    'google-adsense-account': 'ca-pub-8923462822407707',
+  },
+
   // --- Robot Config for AI Crawlers (AEO & SGE) ---
   robots: {
     index: true,
@@ -166,6 +171,13 @@ export default function RootLayout({
               },
             }),
           }}
+        />
+
+        {/* --- Google AdSense Script --- */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8923462822407707"
+          crossOrigin="anonymous"
         />
       </head>
       <body className={`min-h-screen bg-background font-sans antialiased ${inter.className}`}>
